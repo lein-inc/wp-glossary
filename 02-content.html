@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>02 コンテンツの種類 | WordPress 実装用語集</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN',sans-serif;background:#fff;color:#222}
+a.back{color:#e9657f;text-decoration:none;position:fixed;top:1.5rem;left:1.5rem;z-index:100;font-size:.85rem;background:#fff;padding:.5rem 1rem;border-radius:8px;border:1px solid #ddd;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+h1{text-align:center;padding:3rem 1rem .4rem;font-size:2rem;background:linear-gradient(135deg,#e9657f,#f06292);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-en{text-align:center;color:#999;font-size:.72rem;letter-spacing:.22em;margin-bottom:.6rem;font-weight:500;text-transform:uppercase}
+.subtitle{text-align:center;color:#888;margin-bottom:2.5rem;font-size:.9rem}
+main{max-width:860px;margin:0 auto;padding:0 1.5rem 4rem}
+section{margin-bottom:2.2rem;background:#fff;border:1px solid #e8e8e8;border-radius:14px;padding:1.6rem 1.8rem;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+section h2{font-size:1.15rem;color:#222;margin-bottom:.6rem;padding-left:.6rem;border-left:3px solid #e9657f}
+section h2 .en{display:block;font-size:.65rem;color:#aaa;font-weight:500;letter-spacing:.12em;margin-top:.25rem;text-transform:uppercase}
+section p.desc{font-size:.92rem;color:#444;line-height:1.8;margin-bottom:.7rem}
+.note{font-size:.82rem;color:#666;line-height:1.7;background:#f7f8fa;border-left:3px solid #d8dce3;border-radius:0 8px 8px 0;padding:.7rem 1rem}
+.note::before{content:'実務メモ';display:block;font-size:.68rem;font-weight:700;color:#e9657f;letter-spacing:.08em;margin-bottom:.25rem}
+.footer{text-align:center;padding:2.5rem;color:#bbb;font-size:.8rem}
+
+</style>
+</head>
+<body>
+<a href="index.html" class="back">&larr; Index</a>
+<h1>02. コンテンツの種類</h1>
+<p class="hero-en">Content Types</p>
+<p class="subtitle">12 Terms</p>
+<main>
+<section>
+<h2>1. 投稿<span class="en">Post</span></h2>
+<p class="desc">時系列で蓄積していく記事。ブログ・ニュース・お知らせに使う。カテゴリーとタグで分類できる。</p>
+<div class="note">「新着情報」「ブログ」と呼ばれるものはほぼ投稿。一覧ページ（アーカイブ）が自動生成される。</div>
+</section>
+<section>
+<h2>2. 固定ページ<span class="en">Page</span></h2>
+<p class="desc">会社概要・アクセス・お問い合わせなど、時系列に属さない独立したページ。カテゴリー分類はできず、親子関係（階層）を持てる。</p>
+<div class="note">「このページは投稿で作るか固定ページで作るか」はサイト設計の基本判断。増え続けるもの→投稿、1枚もの→固定ページ。</div>
+</section>
+<section>
+<h2>3. カスタム投稿タイプ<span class="en">Custom Post Type (CPT)</span></h2>
+<p class="desc">投稿・固定ページ以外に独自に追加するコンテンツの型。例:「制作実績」「スタッフ紹介」「物件情報」。</p>
+<div class="note">通常の投稿と混ぜないことで管理画面が整理され、専用のテンプレート・一覧URLを持てる。functions.phpやCPT UIプラグインで定義。</div>
+</section>
+<section>
+<h2>4. ブロックエディタ（Gutenberg）<span class="en">Block Editor</span></h2>
+<p class="desc">WordPress 5.0以降の標準エディタ。文章・画像・ボタンなどを「ブロック」として積み重ねてページを作る。</p>
+<div class="note">旧エディタ（クラシック）で作られた既存サイトの改修時は、どちらのエディタ前提かを最初に確認する。</div>
+</section>
+<section>
+<h2>5. クラシックエディタ<span class="en">Classic Editor</span></h2>
+<p class="desc">WordPress 4.x以前の旧エディタ。Word感覚の1枚のリッチテキスト編集画面。プラグインで延命利用できる。</p>
+<div class="note">古いサイト（WP4.7のbabytoi等）はこちら。テーマやカスタムフィールドがクラシック前提で組まれていることが多い。</div>
+</section>
+<section>
+<h2>6. アイキャッチ画像<span class="en">Featured Image</span></h2>
+<p class="desc">記事の「顔」として設定する代表画像。一覧ページのサムネイルやSNSシェア時の画像に使われる。</p>
+<div class="note">テーマ側が対応していないと設定欄が出ない（add_theme_support）。サイズはテーマ定義で自動リサイズされる。</div>
+</section>
+<section>
+<h2>7. 抜粋<span class="en">Excerpt</span></h2>
+<p class="desc">記事の要約文。一覧ページやSNSシェアで本文の代わりに表示される短いテキスト。</p>
+<div class="note">未入力時は本文の先頭から自動生成される。意図しない文章が切り出される場合は手動で設定する。</div>
+</section>
+<section>
+<h2>8. メディア（添付ファイル）<span class="en">Media / Attachment</span></h2>
+<p class="desc">アップロードした画像・PDF・動画など。「メディアライブラリ」で一元管理され、内部的には attachment という投稿タイプ。</p>
+<div class="note">アップロード時に複数サイズ（サムネイル・中・大）が自動生成される。移行時は uploads フォルダ一式のコピーが必要。</div>
+</section>
+<section>
+<h2>9. リビジョン<span class="en">Revision</span></h2>
+<p class="desc">記事を保存するたびに自動で残る編集履歴。過去の状態に戻せる。</p>
+<div class="note">便利だが無制限に溜まるとDBが肥大化する。保持数を制限する設定（WP_POST_REVISIONS）が定番チューニング。</div>
+</section>
+<section>
+<h2>10. 公開ステータス<span class="en">Post Status</span></h2>
+<p class="desc">記事の状態。公開／下書き／レビュー待ち／予約公開／非公開／パスワード保護がある。</p>
+<div class="note">「予約公開」は日時指定の自動公開。「非公開」は管理者・編集者にしか見えない状態で、限定公開とは異なる点に注意。</div>
+</section>
+<section>
+<h2>11. ショートコード<span class="en">Shortcode</span></h2>
+<p class="desc">本文中に [contact-form-7 id=&quot;123&quot;] のように書くと、その場で機能やパーツに展開される仕組み。</p>
+<div class="note">フォームやカラムレイアウトの埋め込みでよく登場。プラグインを無効化すると本文にコードがそのまま露出するので削除時は要確認。</div>
+</section>
+<section>
+<h2>12. 404ページ<span class="en">404 Page</span></h2>
+<p class="desc">存在しないURLにアクセスした際に表示されるページ。テーマの404.phpで見た目を作る。</p>
+<div class="note">サイト移行・URL変更後は404が急増しがち。リダイレクト設定とセットで「404を出さない」のが移行品質の指標。</div>
+</section>
+</main>
+<div class="footer">WordPress 実装用語集 — Le-in Inc.</div>
+</body>
+</html>

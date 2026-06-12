@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>07 アセット・フロントエンド | WordPress 実装用語集</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN',sans-serif;background:#fff;color:#222}
+a.back{color:#3949ab;text-decoration:none;position:fixed;top:1.5rem;left:1.5rem;z-index:100;font-size:.85rem;background:#fff;padding:.5rem 1rem;border-radius:8px;border:1px solid #ddd;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+h1{text-align:center;padding:3rem 1rem .4rem;font-size:2rem;background:linear-gradient(135deg,#3949ab,#5c6bc0);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-en{text-align:center;color:#999;font-size:.72rem;letter-spacing:.22em;margin-bottom:.6rem;font-weight:500;text-transform:uppercase}
+.subtitle{text-align:center;color:#888;margin-bottom:2.5rem;font-size:.9rem}
+main{max-width:860px;margin:0 auto;padding:0 1.5rem 4rem}
+section{margin-bottom:2.2rem;background:#fff;border:1px solid #e8e8e8;border-radius:14px;padding:1.6rem 1.8rem;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+section h2{font-size:1.15rem;color:#222;margin-bottom:.6rem;padding-left:.6rem;border-left:3px solid #3949ab}
+section h2 .en{display:block;font-size:.65rem;color:#aaa;font-weight:500;letter-spacing:.12em;margin-top:.25rem;text-transform:uppercase}
+section p.desc{font-size:.92rem;color:#444;line-height:1.8;margin-bottom:.7rem}
+.note{font-size:.82rem;color:#666;line-height:1.7;background:#f7f8fa;border-left:3px solid #d8dce3;border-radius:0 8px 8px 0;padding:.7rem 1rem}
+.note::before{content:'実務メモ';display:block;font-size:.68rem;font-weight:700;color:#3949ab;letter-spacing:.08em;margin-bottom:.25rem}
+.footer{text-align:center;padding:2.5rem;color:#bbb;font-size:.8rem}
+
+</style>
+</head>
+<body>
+<a href="index.html" class="back">&larr; Index</a>
+<h1>07. アセット・フロントエンド</h1>
+<p class="hero-en">Assets & Frontend</p>
+<p class="subtitle">11 Terms</p>
+<main>
+<section>
+<h2>1. アセット<span class="en">Asset</span></h2>
+<p class="desc">サイトを構成するCSS・JavaScript・画像・フォントなどの静的ファイルの総称。</p>
+<div class="note">「アセットの管理」＝どこに置き、どう読み込み、どう最適化するか。テーマ内の assets/ や dist/ フォルダに整理するのが通例。</div>
+</section>
+<section>
+<h2>2. エンキュー<span class="en">Enqueue</span></h2>
+<p class="desc">CSSやJSをWordPress公式の方法で読み込むこと。wp_enqueue_style() / wp_enqueue_script() を functions.php に書く。</p>
+<div class="note">headタグへの直書きはNG。エンキューを使うと重複読み込み防止・依存順制御・キャッシュ更新（バージョン付与）が効く。</div>
+</section>
+<section>
+<h2>3. ハンドル<span class="en">Handle</span></h2>
+<p class="desc">エンキュー登録時に付けるアセットの識別名。例: &#x27;theme-main&#x27;, &#x27;jquery&#x27;。</p>
+<div class="note">「jQueryに依存するJS」は依存ハンドルに &#x27;jquery&#x27; を指定すれば読み込み順をWordPressが保証してくれる。</div>
+</section>
+<section>
+<h2>4. 依存関係<span class="en">Dependencies</span></h2>
+<p class="desc">あるスクリプトが動くために先に読み込まれている必要があるもの。エンキューの第3引数で宣言する。</p>
+<div class="note">「スライダーが動かない」原因の定番はjQuery読み込み前に実行されていること。依存宣言で解決する。</div>
+</section>
+<section>
+<h2>5. コンポーネント<span class="en">Component</span></h2>
+<p class="desc">ボタン・カード・ヒーローなど、再利用可能なUI部品の設計単位。WordPressではテンプレートパーツやブロックとして実装する。</p>
+<div class="note">デザインデータ（Figma）のコンポーネントを、テンプレートパーツ／ブロックパターンのどれに対応させるかが設計の勘所。</div>
+</section>
+<section>
+<h2>6. ブロックパターン<span class="en">Block Pattern</span></h2>
+<p class="desc">複数ブロックを組み合わせたレイアウト一式を、ワンクリックで挿入できるテンプレート。</p>
+<div class="note">「この構成のセクションを使い回したい」に最適。運用者が崩さずにきれいなレイアウトを量産できる。</div>
+</section>
+<section>
+<h2>7. 再利用ブロック（同期パターン）<span class="en">Reusable Block / Synced Pattern</span></h2>
+<p class="desc">1箇所編集すると全ページに反映される共有ブロック。営業時間・バナーなど全ページ共通の文言に使う。</p>
+<div class="note">ブロックパターン（挿入後は独立）との違いは「同期するかどうか」。混同しやすいので運用説明時に必ず区別する。</div>
+</section>
+<section>
+<h2>8. レスポンシブ<span class="en">Responsive</span></h2>
+<p class="desc">PC・タブレット・スマホなど画面幅に応じてレイアウトが切り替わる作り。CSSのメディアクエリで実現する。</p>
+<div class="note">WordPress固有ではないが、テーマ選定・制作の必須要件。「ブレイクポイントをどこに置くか」は最初に決める。</div>
+</section>
+<section>
+<h2>9. Webフォント<span class="en">Web Font</span></h2>
+<p class="desc">サーバーから配信するフォント。Google Fonts や Adobe Fonts をテーマで読み込んで使う。</p>
+<div class="note">日本語Webフォントは容量が大きく表示速度に直結する。サブセット化や font-display 指定が定番の最適化。</div>
+</section>
+<section>
+<h2>10. 画像最適化／遅延読み込み<span class="en">Image Optimization / Lazy Load</span></h2>
+<p class="desc">画像の圧縮・WebP化・必要になるまで読み込まない（lazy loading）などの軽量化手法。</p>
+<div class="note">WordPressは標準でsrcset（画面幅別の画像出し分け）とloading=&quot;lazy&quot;を出力する。アップロード前の元画像圧縮も重要。</div>
+</section>
+<section>
+<h2>11. ビルドツール<span class="en">Build Tools</span></h2>
+<p class="desc">Sass のコンパイルやJSのバンドルを行う開発ツール（Vite、webpack、@wordpress/scripts 等）。</p>
+<div class="note">「src で開発して dist を読み込む」構成のテーマでは、納品後の修正にもビルド環境が必要になる。引き継ぎ時の確認事項。</div>
+</section>
+</main>
+<div class="footer">WordPress 実装用語集 — Le-in Inc.</div>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>08 ユーザー・権限 | WordPress 実装用語集</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN',sans-serif;background:#fff;color:#222}
+a.back{color:#d81b60;text-decoration:none;position:fixed;top:1.5rem;left:1.5rem;z-index:100;font-size:.85rem;background:#fff;padding:.5rem 1rem;border-radius:8px;border:1px solid #ddd;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+h1{text-align:center;padding:3rem 1rem .4rem;font-size:2rem;background:linear-gradient(135deg,#d81b60,#ec407a);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-en{text-align:center;color:#999;font-size:.72rem;letter-spacing:.22em;margin-bottom:.6rem;font-weight:500;text-transform:uppercase}
+.subtitle{text-align:center;color:#888;margin-bottom:2.5rem;font-size:.9rem}
+main{max-width:860px;margin:0 auto;padding:0 1.5rem 4rem}
+section{margin-bottom:2.2rem;background:#fff;border:1px solid #e8e8e8;border-radius:14px;padding:1.6rem 1.8rem;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+section h2{font-size:1.15rem;color:#222;margin-bottom:.6rem;padding-left:.6rem;border-left:3px solid #d81b60}
+section h2 .en{display:block;font-size:.65rem;color:#aaa;font-weight:500;letter-spacing:.12em;margin-top:.25rem;text-transform:uppercase}
+section p.desc{font-size:.92rem;color:#444;line-height:1.8;margin-bottom:.7rem}
+.note{font-size:.82rem;color:#666;line-height:1.7;background:#f7f8fa;border-left:3px solid #d8dce3;border-radius:0 8px 8px 0;padding:.7rem 1rem}
+.note::before{content:'実務メモ';display:block;font-size:.68rem;font-weight:700;color:#d81b60;letter-spacing:.08em;margin-bottom:.25rem}
+.footer{text-align:center;padding:2.5rem;color:#bbb;font-size:.8rem}
+
+</style>
+</head>
+<body>
+<a href="index.html" class="back">&larr; Index</a>
+<h1>08. ユーザー・権限</h1>
+<p class="hero-en">Users & Roles</p>
+<p class="subtitle">8 Terms</p>
+<main>
+<section>
+<h2>1. ユーザーロール<span class="en">User Role</span></h2>
+<p class="desc">ユーザーに割り当てる役割。標準で管理者・編集者・投稿者・寄稿者・購読者の5種類。</p>
+<div class="note">クライアントに渡すアカウントは「編集者」が基本。管理者を配りすぎるとテーマ破壊・プラグイン誤削除のリスクになる。</div>
+</section>
+<section>
+<h2>2. 権限（ケイパビリティ）<span class="en">Capability</span></h2>
+<p class="desc">「記事を公開できる」「プラグインを入れられる」などの個別の操作許可。ロールは権限の集合体。</p>
+<div class="note">「編集者だけど特定機能も使わせたい」は権限の個別付与（User Role Editor等）で解決できる。</div>
+</section>
+<section>
+<h2>3. 管理者<span class="en">Administrator</span></h2>
+<p class="desc">全権限を持つロール。テーマ・プラグイン・ユーザー管理・設定変更まで全てできる。</p>
+<div class="note">サイトに最低1人必要。ただし日常運用には強すぎる権限なので、普段使い用に編集者アカウントを分けるのが安全。</div>
+</section>
+<section>
+<h2>4. 編集者<span class="en">Editor</span></h2>
+<p class="desc">全ての記事・固定ページを編集・公開できるロール。サイト設定やテーマは触れない。</p>
+<div class="note">コンテンツ運用担当者に最適。「コンテンツは全部触れるが、サイトは壊せない」絶妙なライン。</div>
+</section>
+<section>
+<h2>5. 投稿者／寄稿者<span class="en">Author / Contributor</span></h2>
+<p class="desc">投稿者＝自分の記事のみ作成・公開できる。寄稿者＝下書きまでで公開には承認が必要。</p>
+<div class="note">複数ライターのメディア運営で活きる。承認フローが必要なら寄稿者＋編集者チェックの体制を組む。</div>
+</section>
+<section>
+<h2>6. ログイン保護<span class="en">Login Security</span></h2>
+<p class="desc">ログイン画面への攻撃対策。ログインURL変更・画像認証・試行回数制限・2段階認証など。</p>
+<div class="note">wp-login.php は世界中から攻撃され続けている。SiteGuard等での保護は公開サイトの必須項目。</div>
+</section>
+<section>
+<h2>7. ユーザーメタ<span class="en">User Meta</span></h2>
+<p class="desc">ユーザーに紐付く追加情報。プロフィール項目の拡張などに使う。</p>
+<div class="note">「執筆者ページに肩書きとSNSリンクを出したい」はユーザーメタ＋authorテンプレートの改修案件。</div>
+</section>
+<section>
+<h2>8. 著者アーカイブ<span class="en">Author Archive</span></h2>
+<p class="desc">ユーザーごとの執筆記事一覧ページ。/author/ユーザー名/ で自動生成される。</p>
+<div class="note">URLからログインIDが推測できてしまうため、使わない場合は無効化（リダイレクト）するのがセキュリティの定石。</div>
+</section>
+</main>
+<div class="footer">WordPress 実装用語集 — Le-in Inc.</div>
+</body>
+</html>

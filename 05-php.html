@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>05 フック・クエリ | WordPress 実装用語集</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN',sans-serif;background:#fff;color:#222}
+a.back{color:#ef6c00;text-decoration:none;position:fixed;top:1.5rem;left:1.5rem;z-index:100;font-size:.85rem;background:#fff;padding:.5rem 1rem;border-radius:8px;border:1px solid #ddd;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+h1{text-align:center;padding:3rem 1rem .4rem;font-size:2rem;background:linear-gradient(135deg,#ef6c00,#ff9800);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-en{text-align:center;color:#999;font-size:.72rem;letter-spacing:.22em;margin-bottom:.6rem;font-weight:500;text-transform:uppercase}
+.subtitle{text-align:center;color:#888;margin-bottom:2.5rem;font-size:.9rem}
+main{max-width:860px;margin:0 auto;padding:0 1.5rem 4rem}
+section{margin-bottom:2.2rem;background:#fff;border:1px solid #e8e8e8;border-radius:14px;padding:1.6rem 1.8rem;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+section h2{font-size:1.15rem;color:#222;margin-bottom:.6rem;padding-left:.6rem;border-left:3px solid #ef6c00}
+section h2 .en{display:block;font-size:.65rem;color:#aaa;font-weight:500;letter-spacing:.12em;margin-top:.25rem;text-transform:uppercase}
+section p.desc{font-size:.92rem;color:#444;line-height:1.8;margin-bottom:.7rem}
+.note{font-size:.82rem;color:#666;line-height:1.7;background:#f7f8fa;border-left:3px solid #d8dce3;border-radius:0 8px 8px 0;padding:.7rem 1rem}
+.note::before{content:'実務メモ';display:block;font-size:.68rem;font-weight:700;color:#ef6c00;letter-spacing:.08em;margin-bottom:.25rem}
+.footer{text-align:center;padding:2.5rem;color:#bbb;font-size:.8rem}
+
+</style>
+</head>
+<body>
+<a href="index.html" class="back">&larr; Index</a>
+<h1>05. フック・クエリ</h1>
+<p class="hero-en">Hooks & Queries</p>
+<p class="subtitle">12 Terms</p>
+<main>
+<section>
+<h2>1. フック<span class="en">Hook</span></h2>
+<p class="desc">WordPress本体の処理の途中に、自作の処理を差し込むための「引っかけポイント」。アクションとフィルターの2種類がある。</p>
+<div class="note">コアを書き換えずにカスタマイズできるのはフックのおかげ。WordPressカスタマイズの根幹概念。</div>
+</section>
+<section>
+<h2>2. アクション<span class="en">Action</span></h2>
+<p class="desc">「このタイミングで何かを実行する」フック。例: wp_head（head内に出力）、save_post（記事保存時に処理）。</p>
+<div class="note">「記事公開時にSlack通知」「head にタグを追加」などはアクションの典型例。add_action() で登録する。</div>
+</section>
+<section>
+<h2>3. フィルター<span class="en">Filter</span></h2>
+<p class="desc">「値を受け取って加工して返す」フック。例: the_title で記事タイトルを表示直前に書き換える。</p>
+<div class="note">出力内容の調整（抜粋の長さ変更、本文への自動挿入など）はフィルター。add_filter() で登録する。</div>
+</section>
+<section>
+<h2>4. WP_Query<span class="en">WP_Query</span></h2>
+<p class="desc">条件を指定して記事を取得するための仕組み。「カテゴリーXの最新5件」のような取得条件をオブジェクトで組み立てる。</p>
+<div class="note">「トップに新着3件」「関連記事を出す」などのカスタム一覧はほぼWP_Query案件。条件＝引数の組み合わせで表現する。</div>
+</section>
+<section>
+<h2>5. メインクエリ／サブクエリ<span class="en">Main Query / Secondary Query</span></h2>
+<p class="desc">メインクエリ＝そのURLに対してWordPressが自動実行する記事取得。サブクエリ＝テンプレート内で追加実行する取得。</p>
+<div class="note">一覧ページの条件変更はメインクエリを pre_get_posts で調整するのが正道。query_posts() の使用は非推奨。</div>
+</section>
+<section>
+<h2>6. pre_get_posts<span class="en">pre_get_posts</span></h2>
+<p class="desc">メインクエリの実行前に条件を書き換えるフック。「アーカイブの表示件数を変える」「特定カテゴリーを除外」等に使う。</p>
+<div class="note">テンプレート側でなく functions.php 側で一覧の挙動を変える、現代的な実装方法。</div>
+</section>
+<section>
+<h2>7. REST API<span class="en">REST API</span></h2>
+<p class="desc">WordPressのデータをJSON形式で外部とやり取りする入口。/wp-json/ 以下のURLで記事等を取得・更新できる。</p>
+<div class="note">ヘッドレス構成（フロントはNext.js等）やアプリ連携の土台。ブロックエディタ自体もREST API経由で動いている。</div>
+</section>
+<section>
+<h2>8. AJAX（admin-ajax / REST）<span class="en">AJAX</span></h2>
+<p class="desc">ページ遷移なしでサーバーと通信する仕組み。「もっと見る」ボタンでの追加読み込みや絞り込み検索で使う。</p>
+<div class="note">従来は admin-ajax.php、現在はREST API経由が主流。「無限スクロール」「絞り込み」要件が出たらこれ。</div>
+</section>
+<section>
+<h2>9. ナンス<span class="en">Nonce</span></h2>
+<p class="desc">フォームやAJAXリクエストが正規の画面から送られたことを確認するワンタイムトークン。CSRF対策。</p>
+<div class="note">フォームやAJAX実装には必須のセキュリティ作法。「nonce検証エラー」はキャッシュとの相性問題で起きることもある。</div>
+</section>
+<section>
+<h2>10. サニタイズ／エスケープ<span class="en">Sanitize / Escape</span></h2>
+<p class="desc">入力値の無害化（サニタイズ）と出力時の無害化（エスケープ）。esc_html()、sanitize_text_field() など。</p>
+<div class="note">カスタムフィールドの値を echo する際は必ずエスケープ。XSS脆弱性レビューで最初に見られるポイント。</div>
+</section>
+<section>
+<h2>11. リライトルール<span class="en">Rewrite Rules</span></h2>
+<p class="desc">きれいなURL（/news/page/2/ 等）を内部のクエリに変換する変換表。パーマリンク機能の裏側。</p>
+<div class="note">カスタム投稿タイプ追加後に404になったら「パーマリンク設定を保存し直す」＝リライトルールの再生成、が定番の対処。</div>
+</section>
+<section>
+<h2>12. クエリ変数<span class="en">Query Vars</span></h2>
+<p class="desc">URLからWordPressに渡される検索条件のパラメータ。?cat=3、?paged=2 など。</p>
+<div class="note">独自のGETパラメータをWP_Queryで使うには query_vars への登録が必要。絞り込み検索の実装で登場する。</div>
+</section>
+</main>
+<div class="footer">WordPress 実装用語集 — Le-in Inc.</div>
+</body>
+</html>

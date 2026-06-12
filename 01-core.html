@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>01 基本構造 | WordPress 実装用語集</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN',sans-serif;background:#fff;color:#222}
+a.back{color:#21759b;text-decoration:none;position:fixed;top:1.5rem;left:1.5rem;z-index:100;font-size:.85rem;background:#fff;padding:.5rem 1rem;border-radius:8px;border:1px solid #ddd;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+h1{text-align:center;padding:3rem 1rem .4rem;font-size:2rem;background:linear-gradient(135deg,#21759b,#0073aa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-en{text-align:center;color:#999;font-size:.72rem;letter-spacing:.22em;margin-bottom:.6rem;font-weight:500;text-transform:uppercase}
+.subtitle{text-align:center;color:#888;margin-bottom:2.5rem;font-size:.9rem}
+main{max-width:860px;margin:0 auto;padding:0 1.5rem 4rem}
+section{margin-bottom:2.2rem;background:#fff;border:1px solid #e8e8e8;border-radius:14px;padding:1.6rem 1.8rem;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+section h2{font-size:1.15rem;color:#222;margin-bottom:.6rem;padding-left:.6rem;border-left:3px solid #21759b}
+section h2 .en{display:block;font-size:.65rem;color:#aaa;font-weight:500;letter-spacing:.12em;margin-top:.25rem;text-transform:uppercase}
+section p.desc{font-size:.92rem;color:#444;line-height:1.8;margin-bottom:.7rem}
+.note{font-size:.82rem;color:#666;line-height:1.7;background:#f7f8fa;border-left:3px solid #d8dce3;border-radius:0 8px 8px 0;padding:.7rem 1rem}
+.note::before{content:'実務メモ';display:block;font-size:.68rem;font-weight:700;color:#21759b;letter-spacing:.08em;margin-bottom:.25rem}
+.footer{text-align:center;padding:2.5rem;color:#bbb;font-size:.8rem}
+
+</style>
+</head>
+<body>
+<a href="index.html" class="back">&larr; Index</a>
+<h1>01. 基本構造</h1>
+<p class="hero-en">Core Concepts</p>
+<p class="subtitle">12 Terms</p>
+<main>
+<section>
+<h2>1. WordPress（コア）<span class="en">WordPress Core</span></h2>
+<p class="desc">サイトの土台となる本体プログラム。テーマやプラグインを除いた素のWordPressを「コア」と呼ぶ。</p>
+<div class="note">コアファイルは直接編集しない（アップデートで消えるため）。カスタマイズはテーマ・プラグイン側で行うのが鉄則。</div>
+</section>
+<section>
+<h2>2. テーマ<span class="en">Theme</span></h2>
+<p class="desc">サイトの見た目（デザイン・レイアウト・テンプレート）を決めるファイル一式。管理画面の「外観 &gt; テーマ」で切り替えられる。</p>
+<div class="note">1サイトに有効化できるテーマは1つ。デザインリニューアル＝テーマの作り直し、が基本の考え方。</div>
+</section>
+<section>
+<h2>3. 子テーマ<span class="en">Child Theme</span></h2>
+<p class="desc">既存テーマ（親テーマ）を継承して、差分だけを上書きするテーマ。親テーマのアップデートの影響を受けずにカスタマイズできる。</p>
+<div class="note">既製テーマをカスタマイズする案件では必須。親テーマを直接編集すると更新時に変更が全て消える。</div>
+</section>
+<section>
+<h2>4. プラグイン<span class="en">Plugin</span></h2>
+<p class="desc">WordPressに機能を追加する拡張プログラム。フォーム、SEO、バックアップなど用途別に追加する。</p>
+<div class="note">入れすぎは速度低下・競合・脆弱性の元。「そのプラグインは本当に必要か」を常に問うのがプロの運用。</div>
+</section>
+<section>
+<h2>5. 管理画面（ダッシュボード）<span class="en">Admin / Dashboard</span></h2>
+<p class="desc">記事作成や設定を行う運営者用の画面。URLは通常 /wp-admin/。ログイン直後のトップ画面をダッシュボードと呼ぶ。</p>
+<div class="note">セキュリティ上、ログインURLの変更（SiteGuard等）やIP制限をかけることが多い。</div>
+</section>
+<section>
+<h2>6. フロントエンド／バックエンド<span class="en">Frontend / Backend</span></h2>
+<p class="desc">フロントエンド＝訪問者が見る公開側の画面。バックエンド＝管理画面側。</p>
+<div class="note">「バックエンドでは直っているがフロントに反映されない」→ キャッシュが原因のことが多い。</div>
+</section>
+<section>
+<h2>7. パーマリンク<span class="en">Permalink</span></h2>
+<p class="desc">記事やページの恒久的なURL。「設定 &gt; パーマリンク」でURLの構造（日付ベース・投稿名ベース等）を決める。</p>
+<div class="note">公開後の構造変更はSEO・被リンクに影響大。変更時はリダイレクト設計とセット。babytoi.netは /年/月/日/記事ID/ 形式。</div>
+</section>
+<section>
+<h2>8. スラッグ<span class="en">Slug</span></h2>
+<p class="desc">URLの末尾に使われる、その記事・カテゴリー固有の文字列。例: /news/summer-school/ の「summer-school」。</p>
+<div class="note">日本語タイトルのままだとURLが長いエンコード文字列になるため、半角英数字に手動設定するのが慣例。</div>
+</section>
+<section>
+<h2>9. マルチサイト<span class="en">Multisite</span></h2>
+<p class="desc">1つのWordPressで複数サイトを運営できる仕組み。サブドメインまたはサブディレクトリで展開する。</p>
+<div class="note">管理は楽だがプラグイン互換性・移行の難易度が上がる。本当に必要な場合のみ採用する。</div>
+</section>
+<section>
+<h2>10. wp-config.php<span class="en">wp-config.php</span></h2>
+<p class="desc">データベース接続情報や各種定数を定義する最重要設定ファイル。サイトのルート直下に置かれる。</p>
+<div class="note">サーバー移転時はこのファイルのDB情報を移行先に合わせて書き換える。誤って公開・削除すると即サイトダウン。</div>
+</section>
+<section>
+<h2>11. .htaccess<span class="en">.htaccess</span></h2>
+<p class="desc">Apacheサーバーの挙動を制御する設定ファイル。パーマリンクの書き換え（リライト）やリダイレクトを担う。</p>
+<div class="note">WordPressが自動で書き換える領域（# BEGIN WordPress〜）とそれ以外を区別する。サーバー固有の記述はローカル環境で動かないことがある。</div>
+</section>
+<section>
+<h2>12. データベース<span class="en">Database (MySQL)</span></h2>
+<p class="desc">記事本文・設定・ユーザー情報など、サイトの「中身」を保存する場所。WordPressはMySQL/MariaDBを使う。</p>
+<div class="note">ファイル（テーマ・画像）とDBの両方を揃えて初めて完全なバックアップになる。片方だけでは復元できない。</div>
+</section>
+</main>
+<div class="footer">WordPress 実装用語集 — Le-in Inc.</div>
+</body>
+</html>

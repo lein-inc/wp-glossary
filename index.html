@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WordPress 実装用語集</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN',sans-serif;background:#fff;color:#222;min-height:100vh}
+.hero{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3rem 2rem 2.5rem;background:linear-gradient(135deg,#f0f7ff 0%,#e8f0fa 50%,#e3ecf6 100%)}
+.hero h1{font-size:clamp(1.8rem,4vw,3rem);font-weight:800;background:linear-gradient(135deg,#21759b,#464646,#0073aa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.6rem}
+.hero p{font-size:.95rem;color:#666;max-width:640px;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;padding:2rem 4rem 4rem;max-width:1400px;margin:0 auto}
+@media(max-width:700px){.grid{padding:2rem 1.2rem 3rem}}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:16px;padding:2rem;text-decoration:none;color:#222;transition:all .3s ease;position:relative;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.card:hover{transform:translateY(-4px);border-color:#ccc;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.card:hover::before{transform:scaleX(1)}
+.card .num{font-size:.75rem;color:#999;font-weight:700;letter-spacing:.1em;margin-bottom:.5rem}
+.card h2{font-size:1.3rem;font-weight:700;margin-bottom:.5rem;color:#222}
+.card h2 .en{display:block;font-size:.68rem;color:#999;font-weight:500;letter-spacing:.1em;margin-top:.2rem;text-transform:uppercase}
+.card .count{font-size:.85rem;color:#888;margin-bottom:1rem}
+.card .tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.card .tag{font-size:.7rem;padding:.2rem .6rem;border-radius:20px;background:#f5f5f5;color:#666}
+.footer{text-align:center;padding:3rem;color:#999;font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="hero">
+<h1>WordPress 実装用語集</h1>
+<p>WordPressサイト制作・運用の現場で使われる専門用語を10カテゴリに整理。<br>各用語に「意味」と「実務でどう関わるか」を併記しています。<br>制作会社⇔クライアント間の認識合わせにもどうぞ。</p>
+</div>
+<div class="grid">
+<a class="card" href="01-core.html" style="--accent:#21759b">
+<div class="num">CATEGORY 01</div>
+<h2>基本構造<span class="en">Core Concepts</span></h2>
+<div class="count">12 terms</div>
+<div class="tags"><span class="tag">テーマ</span><span class="tag">プラグイン</span><span class="tag">管理画面</span><span class="tag">パーマリンク</span></div>
+</a>
+<a class="card" href="02-content.html" style="--accent:#e9657f">
+<div class="num">CATEGORY 02</div>
+<h2>コンテンツの種類<span class="en">Content Types</span></h2>
+<div class="count">12 terms</div>
+<div class="tags"><span class="tag">投稿</span><span class="tag">固定ページ</span><span class="tag">カスタム投稿タイプ</span><span class="tag">アイキャッチ</span></div>
+</a>
+<a class="card" href="03-taxonomy.html" style="--accent:#43a047">
+<div class="num">CATEGORY 03</div>
+<h2>分類<span class="en">Taxonomy</span></h2>
+<div class="count">9 terms</div>
+<div class="tags"><span class="tag">カテゴリー</span><span class="tag">タグ</span><span class="tag">タクソノミー</span><span class="tag">ターム</span></div>
+</a>
+<a class="card" href="04-theme.html" style="--accent:#7e57c2">
+<div class="num">CATEGORY 04</div>
+<h2>テーマ・テンプレート<span class="en">Theme & Templates</span></h2>
+<div class="count">13 terms</div>
+<div class="tags"><span class="tag">テンプレート階層</span><span class="tag">ループ</span><span class="tag">ブロックテーマ</span><span class="tag">ウィジェット</span></div>
+</a>
+<a class="card" href="05-php.html" style="--accent:#ef6c00">
+<div class="num">CATEGORY 05</div>
+<h2>フック・クエリ<span class="en">Hooks & Queries</span></h2>
+<div class="count">12 terms</div>
+<div class="tags"><span class="tag">アクション</span><span class="tag">フィルター</span><span class="tag">WP_Query</span><span class="tag">REST API</span></div>
+</a>
+<a class="card" href="06-data.html" style="--accent:#00897b">
+<div class="num">CATEGORY 06</div>
+<h2>データ・カスタムフィールド<span class="en">Data & Custom Fields</span></h2>
+<div class="count">10 terms</div>
+<div class="tags"><span class="tag">カスタムフィールド</span><span class="tag">ACF</span><span class="tag">wp_options</span><span class="tag">トランジェント</span></div>
+</a>
+<a class="card" href="07-frontend.html" style="--accent:#3949ab">
+<div class="num">CATEGORY 07</div>
+<h2>アセット・フロントエンド<span class="en">Assets & Frontend</span></h2>
+<div class="count">11 terms</div>
+<div class="tags"><span class="tag">アセット</span><span class="tag">エンキュー</span><span class="tag">コンポーネント</span><span class="tag">ブロックパターン</span></div>
+</a>
+<a class="card" href="08-users.html" style="--accent:#d81b60">
+<div class="num">CATEGORY 08</div>
+<h2>ユーザー・権限<span class="en">Users & Roles</span></h2>
+<div class="count">8 terms</div>
+<div class="tags"><span class="tag">ロール</span><span class="tag">権限</span><span class="tag">管理者</span><span class="tag">編集者</span></div>
+</a>
+<a class="card" href="09-operation.html" style="--accent:#5d4037">
+<div class="num">CATEGORY 09</div>
+<h2>運用・移行・保守<span class="en">Operations & Migration</span></h2>
+<div class="count">13 terms</div>
+<div class="tags"><span class="tag">ステージング</span><span class="tag">マイグレーション</span><span class="tag">リダイレクト</span><span class="tag">キャッシュ</span></div>
+</a>
+<a class="card" href="10-tools.html" style="--accent:#546e7a">
+<div class="num">CATEGORY 10</div>
+<h2>ツール・エコシステム<span class="en">Tools & Ecosystem</span></h2>
+<div class="count">10 terms</div>
+<div class="tags"><span class="tag">WP-CLI</span><span class="tag">Local</span><span class="tag">phpMyAdmin</span><span class="tag">多言語化</span></div>
+</a>
+</div>
+<div class="footer">WordPress 実装用語集 — Le-in Inc.</div>
+</body>
+</html>

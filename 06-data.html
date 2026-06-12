@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>06 データ・カスタムフィールド | WordPress 実装用語集</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN',sans-serif;background:#fff;color:#222}
+a.back{color:#00897b;text-decoration:none;position:fixed;top:1.5rem;left:1.5rem;z-index:100;font-size:.85rem;background:#fff;padding:.5rem 1rem;border-radius:8px;border:1px solid #ddd;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+h1{text-align:center;padding:3rem 1rem .4rem;font-size:2rem;background:linear-gradient(135deg,#00897b,#26a69a);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-en{text-align:center;color:#999;font-size:.72rem;letter-spacing:.22em;margin-bottom:.6rem;font-weight:500;text-transform:uppercase}
+.subtitle{text-align:center;color:#888;margin-bottom:2.5rem;font-size:.9rem}
+main{max-width:860px;margin:0 auto;padding:0 1.5rem 4rem}
+section{margin-bottom:2.2rem;background:#fff;border:1px solid #e8e8e8;border-radius:14px;padding:1.6rem 1.8rem;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+section h2{font-size:1.15rem;color:#222;margin-bottom:.6rem;padding-left:.6rem;border-left:3px solid #00897b}
+section h2 .en{display:block;font-size:.65rem;color:#aaa;font-weight:500;letter-spacing:.12em;margin-top:.25rem;text-transform:uppercase}
+section p.desc{font-size:.92rem;color:#444;line-height:1.8;margin-bottom:.7rem}
+.note{font-size:.82rem;color:#666;line-height:1.7;background:#f7f8fa;border-left:3px solid #d8dce3;border-radius:0 8px 8px 0;padding:.7rem 1rem}
+.note::before{content:'実務メモ';display:block;font-size:.68rem;font-weight:700;color:#00897b;letter-spacing:.08em;margin-bottom:.25rem}
+.footer{text-align:center;padding:2.5rem;color:#bbb;font-size:.8rem}
+
+</style>
+</head>
+<body>
+<a href="index.html" class="back">&larr; Index</a>
+<h1>06. データ・カスタムフィールド</h1>
+<p class="hero-en">Data & Custom Fields</p>
+<p class="subtitle">10 Terms</p>
+<main>
+<section>
+<h2>1. カスタムフィールド（メタデータ）<span class="en">Custom Field / Post Meta</span></h2>
+<p class="desc">記事に紐付ける追加の入力項目。例: イベント記事に「開催日」「定員」「料金」を持たせる。</p>
+<div class="note">本文に全部書くのではなく構造化して持たせるのが実装の質を分ける。表示順の変更や絞り込みが可能になる。</div>
+</section>
+<section>
+<h2>2. ACF（Advanced Custom Fields）<span class="en">ACF</span></h2>
+<p class="desc">カスタムフィールドをGUIで設計できる定番プラグイン。テキスト・画像・繰り返し・関連投稿など多彩な入力タイプを持つ。</p>
+<div class="note">業務サイト制作のデファクト。「ACFで組む」と言えば、入力欄を設計してテンプレートで出力する開発スタイルを指す。</div>
+</section>
+<section>
+<h2>3. フィールドグループ<span class="en">Field Group</span></h2>
+<p class="desc">ACFで、複数のフィールドをまとめて「どの画面に表示するか」の条件とセットで管理する単位。</p>
+<div class="note">「固定ページ『会社概要』だけに沿革入力欄を出す」のような出し分けはフィールドグループの表示条件で行う。</div>
+</section>
+<section>
+<h2>4. リピーターフィールド<span class="en">Repeater Field</span></h2>
+<p class="desc">ACF Pro の、同じ入力セットを何行でも追加できるフィールド。例: 「料金プラン」を行単位で増減。</p>
+<div class="note">「項目数が可変の表組み」要件はほぼこれ。無料版ACFには無いためACF Pro前提になる点を見積りに反映する。</div>
+</section>
+<section>
+<h2>5. wp_postsテーブル<span class="en">wp_posts</span></h2>
+<p class="desc">投稿・固定ページ・添付ファイル・リビジョンなど、あらゆるコンテンツが入るDBの中心テーブル。</p>
+<div class="note">post_type 列で種類を区別している。「全部 wp_posts に入っている」と知っているとDB調査・移行で迷わない。</div>
+</section>
+<section>
+<h2>6. wp_optionsテーブル<span class="en">wp_options</span></h2>
+<p class="desc">サイトURL・テーマ設定・プラグイン設定など、サイト全体の設定値を保存するテーブル。</p>
+<div class="note">siteurl / home の2行がサイトURLの大元。移行時のURL書き換えで最初に確認する場所。</div>
+</section>
+<section>
+<h2>7. シリアライズデータ<span class="en">Serialized Data</span></h2>
+<p class="desc">配列などを1つの文字列に変換してDBに保存したもの。文字数情報を含むため単純置換すると壊れる。</p>
+<div class="note">URL一括置換に通常のSQL置換が使えない理由。wp search-replace やSearch-Regexなどシリアライズ対応ツールを必ず使う。</div>
+</section>
+<section>
+<h2>8. トランジェント<span class="en">Transient</span></h2>
+<p class="desc">有効期限付きでデータを一時保存する仕組み。外部APIの取得結果のキャッシュなどに使う。</p>
+<div class="note">「Instagram連携が1時間更新されない」等はトランジェントによるキャッシュが正体のことが多い。</div>
+</section>
+<section>
+<h2>9. オプション／設定API<span class="en">Options / Settings API</span></h2>
+<p class="desc">テーマやプラグインが独自の設定値を保存・呼び出しするための標準的な仕組み。get_option() / update_option()。</p>
+<div class="note">「管理画面に独自の設定ページを作る」要件はSettings API（またはACFのオプションページ）で実現する。</div>
+</section>
+<section>
+<h2>10. インポート／エクスポート<span class="en">Import / Export</span></h2>
+<p class="desc">標準機能で記事をXML（WXR形式）として書き出し・取り込みできる。「ツール &gt; エクスポート」。</p>
+<div class="note">小規模な記事移行はこれで足りる。画像の取り込みは不完全なことがあり、大規模移行はDB+ファイルコピーが確実。</div>
+</section>
+</main>
+<div class="footer">WordPress 実装用語集 — Le-in Inc.</div>
+</body>
+</html>

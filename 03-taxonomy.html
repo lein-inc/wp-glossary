@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>03 分類 | WordPress 実装用語集</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN',sans-serif;background:#fff;color:#222}
+a.back{color:#43a047;text-decoration:none;position:fixed;top:1.5rem;left:1.5rem;z-index:100;font-size:.85rem;background:#fff;padding:.5rem 1rem;border-radius:8px;border:1px solid #ddd;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+h1{text-align:center;padding:3rem 1rem .4rem;font-size:2rem;background:linear-gradient(135deg,#43a047,#66bb6a);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-en{text-align:center;color:#999;font-size:.72rem;letter-spacing:.22em;margin-bottom:.6rem;font-weight:500;text-transform:uppercase}
+.subtitle{text-align:center;color:#888;margin-bottom:2.5rem;font-size:.9rem}
+main{max-width:860px;margin:0 auto;padding:0 1.5rem 4rem}
+section{margin-bottom:2.2rem;background:#fff;border:1px solid #e8e8e8;border-radius:14px;padding:1.6rem 1.8rem;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+section h2{font-size:1.15rem;color:#222;margin-bottom:.6rem;padding-left:.6rem;border-left:3px solid #43a047}
+section h2 .en{display:block;font-size:.65rem;color:#aaa;font-weight:500;letter-spacing:.12em;margin-top:.25rem;text-transform:uppercase}
+section p.desc{font-size:.92rem;color:#444;line-height:1.8;margin-bottom:.7rem}
+.note{font-size:.82rem;color:#666;line-height:1.7;background:#f7f8fa;border-left:3px solid #d8dce3;border-radius:0 8px 8px 0;padding:.7rem 1rem}
+.note::before{content:'実務メモ';display:block;font-size:.68rem;font-weight:700;color:#43a047;letter-spacing:.08em;margin-bottom:.25rem}
+.footer{text-align:center;padding:2.5rem;color:#bbb;font-size:.8rem}
+
+</style>
+</head>
+<body>
+<a href="index.html" class="back">&larr; Index</a>
+<h1>03. 分類</h1>
+<p class="hero-en">Taxonomy</p>
+<p class="subtitle">9 Terms</p>
+<main>
+<section>
+<h2>1. タクソノミー<span class="en">Taxonomy</span></h2>
+<p class="desc">コンテンツを分類する「仕組み」の総称。カテゴリーとタグは標準搭載のタクソノミー。</p>
+<div class="note">「分類方法そのもの」がタクソノミー、「個々の分類項目」がターム。この親子概念を押さえると会話が早い。</div>
+</section>
+<section>
+<h2>2. カテゴリー<span class="en">Category</span></h2>
+<p class="desc">投稿を大きなテーマで分類する標準タクソノミー。階層（親子）を持てて、1記事に複数設定できる。</p>
+<div class="note">サイト設計では「カテゴリー＝サイトの章立て」。増やしすぎると破綻するので最初に体系を決める。未分類のまま公開しない。</div>
+</section>
+<section>
+<h2>3. タグ<span class="en">Tag</span></h2>
+<p class="desc">投稿に付ける自由なキーワード。階層を持たない。カテゴリーが「章」ならタグは「索引」。</p>
+<div class="note">乱発するとノイズになる。「カテゴリーは厳選・タグは横断検索用」と役割を分けて運用する。</div>
+</section>
+<section>
+<h2>4. カスタムタクソノミー<span class="en">Custom Taxonomy</span></h2>
+<p class="desc">独自に追加する分類軸。例: 制作実績に「業種」「使用技術」、商品に「ブランド」など。</p>
+<div class="note">カスタム投稿タイプとセットで設計することが多い。1つの投稿タイプに複数のタクソノミーを持たせられる。</div>
+</section>
+<section>
+<h2>5. ターム<span class="en">Term</span></h2>
+<p class="desc">タクソノミーの中の個々の項目。カテゴリー「イベント」「体験会」はそれぞれ1つのターム。</p>
+<div class="note">DB上は wp_terms に保存される。記事との紐付けは wp_term_relationships が担う。</div>
+</section>
+<section>
+<h2>6. 階層（親子関係）<span class="en">Hierarchy</span></h2>
+<p class="desc">カテゴリーや固定ページが持てる親子構造。例: 「イベント &gt; サマースクール」。</p>
+<div class="note">URLに階層を含めるかはパーマリンク設計次第。深すぎる階層はユーザーにも運用者にも負担。2階層までが目安。</div>
+</section>
+<section>
+<h2>7. アーカイブ<span class="en">Archive</span></h2>
+<p class="desc">条件でまとめられた記事一覧ページ。カテゴリー別・タグ別・月別・投稿タイプ別などが自動生成される。</p>
+<div class="note">「カテゴリーページのデザインを変えたい」＝アーカイブテンプレート（archive.php / category.php）の改修のこと。</div>
+</section>
+<section>
+<h2>8. デフォルトカテゴリー（未分類）<span class="en">Default Category</span></h2>
+<p class="desc">カテゴリー未指定の投稿に自動で付く既定カテゴリー。初期名は「未分類」。</p>
+<div class="note">公開サイトに「未分類」が見えているのは設計ミスのサイン。既定カテゴリーの変更か命名で必ず潰す。</div>
+</section>
+<section>
+<h2>9. タームの指定方法<span class="en">Term Slug / ID</span></h2>
+<p class="desc">テンプレートやクエリでタームを指定する際は、名前ではなくスラッグまたはIDを使う。</p>
+<div class="note">名前は表記揺れ・変更に弱い。実装指示書では「カテゴリー名」でなく「スラッグ」を書くと開発者に正確に伝わる。</div>
+</section>
+</main>
+<div class="footer">WordPress 実装用語集 — Le-in Inc.</div>
+</body>
+</html>

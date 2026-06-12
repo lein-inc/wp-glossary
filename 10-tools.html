@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 ツール・エコシステム | WordPress 実装用語集</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN',sans-serif;background:#fff;color:#222}
+a.back{color:#546e7a;text-decoration:none;position:fixed;top:1.5rem;left:1.5rem;z-index:100;font-size:.85rem;background:#fff;padding:.5rem 1rem;border-radius:8px;border:1px solid #ddd;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+h1{text-align:center;padding:3rem 1rem .4rem;font-size:2rem;background:linear-gradient(135deg,#546e7a,#78909c);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-en{text-align:center;color:#999;font-size:.72rem;letter-spacing:.22em;margin-bottom:.6rem;font-weight:500;text-transform:uppercase}
+.subtitle{text-align:center;color:#888;margin-bottom:2.5rem;font-size:.9rem}
+main{max-width:860px;margin:0 auto;padding:0 1.5rem 4rem}
+section{margin-bottom:2.2rem;background:#fff;border:1px solid #e8e8e8;border-radius:14px;padding:1.6rem 1.8rem;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+section h2{font-size:1.15rem;color:#222;margin-bottom:.6rem;padding-left:.6rem;border-left:3px solid #546e7a}
+section h2 .en{display:block;font-size:.65rem;color:#aaa;font-weight:500;letter-spacing:.12em;margin-top:.25rem;text-transform:uppercase}
+section p.desc{font-size:.92rem;color:#444;line-height:1.8;margin-bottom:.7rem}
+.note{font-size:.82rem;color:#666;line-height:1.7;background:#f7f8fa;border-left:3px solid #d8dce3;border-radius:0 8px 8px 0;padding:.7rem 1rem}
+.note::before{content:'実務メモ';display:block;font-size:.68rem;font-weight:700;color:#546e7a;letter-spacing:.08em;margin-bottom:.25rem}
+.footer{text-align:center;padding:2.5rem;color:#bbb;font-size:.8rem}
+
+</style>
+</head>
+<body>
+<a href="index.html" class="back">&larr; Index</a>
+<h1>10. ツール・エコシステム</h1>
+<p class="hero-en">Tools & Ecosystem</p>
+<p class="subtitle">10 Terms</p>
+<main>
+<section>
+<h2>1. WP-CLI<span class="en">WP-CLI</span></h2>
+<p class="desc">WordPressをコマンドラインから操作するツール。記事取得・プラグイン管理・URL置換などをコマンド1行で実行できる。</p>
+<div class="note">search-replace、DBエクスポート、一括処理の主力。GUIでは数時間の作業が数秒で終わることも。</div>
+</section>
+<section>
+<h2>2. Local<span class="en">Local (by WP Engine)</span></h2>
+<p class="desc">ローカルにWordPress環境をワンクリックで作れる定番アプリ。サイトごとにPHP/MySQLバージョンを選べる。</p>
+<div class="note">Mac mini での開発・バックアップ環境として使用中。古いPHP/MySQLはIntelバイナリのためApple SiliconではRosetta必須。</div>
+</section>
+<section>
+<h2>3. phpMyAdmin / Adminer<span class="en">phpMyAdmin / Adminer</span></h2>
+<p class="desc">ブラウザからデータベースを直接閲覧・編集できるツール。多くのレンタルサーバーに同梱。</p>
+<div class="note">DBの直接編集は最後の手段。siteurl の確認・修正など「読む」用途を基本にする。</div>
+</section>
+<section>
+<h2>4. FTP / SFTP / SSH<span class="en">FTP / SFTP / SSH</span></h2>
+<p class="desc">サーバーにファイルを転送・操作する手段。FTPは平文で古く、SFTP/SSH（暗号化）が現在の標準。</p>
+<div class="note">SSHが使えるサーバーならrsyncやWP-CLIが使えて作業効率が桁違い。サーバー選定の重要チェック項目。</div>
+</section>
+<section>
+<h2>5. テーマフレームワーク／既製テーマ<span class="en">Theme Framework</span></h2>
+<p class="desc">Snow Monkey、SWELL、Lightning など、設定だけで完成度の高いサイトが作れる国産テーマ群。</p>
+<div class="note">オリジナルテーマ開発との使い分けが見積りの分岐点。「既製テーマ＋子テーマ」は工数を大きく圧縮できる。</div>
+</section>
+<section>
+<h2>6. ページビルダー<span class="en">Page Builder</span></h2>
+<p class="desc">Elementor等、ドラッグ＆ドロップでページを組めるツール。ブロックエディタより自由度が高い。</p>
+<div class="note">便利だが独自形式へのロックイン（乗り換え時に本文が崩壊）が代償。採用は長期運用視点で慎重に。</div>
+</section>
+<section>
+<h2>7. Contact Form 7 / MW WP Form<span class="en">Form Plugins</span></h2>
+<p class="desc">お問い合わせフォームの定番プラグイン。MW WP Formは確認画面付きフォームが作れる国産プラグイン。</p>
+<div class="note">babytoi でも MW WP Form を使用。スパム対策（reCAPTCHA）とのセット導入が実務の標準。</div>
+</section>
+<section>
+<h2>8. SEOプラグイン<span class="en">SEO Plugins</span></h2>
+<p class="desc">Yoast SEO、SEO SIMPLE PACK等。タイトル・ディスクリプション・OGP・サイトマップを管理する。</p>
+<div class="note">「ページごとにtitleとdescriptionを設定できる状態」にするのが導入の目的。XMLサイトマップ生成も担う。</div>
+</section>
+<section>
+<h2>9. 多言語化<span class="en">Multilingual (WPML / Polylang)</span></h2>
+<p class="desc">サイトを多言語対応させるプラグイン。記事・メニュー・ウィジェットを言語ごとに管理する。</p>
+<div class="note">yeeell ではWPMLを使用。プラグインを使わずテーマ側で翻訳する方式（出力バッファ翻訳等）もあり、規模で使い分ける。</div>
+</section>
+<section>
+<h2>10. WooCommerce<span class="en">WooCommerce</span></h2>
+<p class="desc">WordPressにEC機能（商品・カート・決済）を追加する世界標準プラグイン。</p>
+<div class="note">「WordPressでECもやりたい」の第一候補。ただし決済・在庫・配送の要件次第ではShopify等の専用サービスが適切なことも。</div>
+</section>
+</main>
+<div class="footer">WordPress 実装用語集 — Le-in Inc.</div>
+</body>
+</html>

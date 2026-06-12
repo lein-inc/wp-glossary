@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>04 テーマ・テンプレート | WordPress 実装用語集</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN',sans-serif;background:#fff;color:#222}
+a.back{color:#7e57c2;text-decoration:none;position:fixed;top:1.5rem;left:1.5rem;z-index:100;font-size:.85rem;background:#fff;padding:.5rem 1rem;border-radius:8px;border:1px solid #ddd;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+h1{text-align:center;padding:3rem 1rem .4rem;font-size:2rem;background:linear-gradient(135deg,#7e57c2,#9575cd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-en{text-align:center;color:#999;font-size:.72rem;letter-spacing:.22em;margin-bottom:.6rem;font-weight:500;text-transform:uppercase}
+.subtitle{text-align:center;color:#888;margin-bottom:2.5rem;font-size:.9rem}
+main{max-width:860px;margin:0 auto;padding:0 1.5rem 4rem}
+section{margin-bottom:2.2rem;background:#fff;border:1px solid #e8e8e8;border-radius:14px;padding:1.6rem 1.8rem;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+section h2{font-size:1.15rem;color:#222;margin-bottom:.6rem;padding-left:.6rem;border-left:3px solid #7e57c2}
+section h2 .en{display:block;font-size:.65rem;color:#aaa;font-weight:500;letter-spacing:.12em;margin-top:.25rem;text-transform:uppercase}
+section p.desc{font-size:.92rem;color:#444;line-height:1.8;margin-bottom:.7rem}
+.note{font-size:.82rem;color:#666;line-height:1.7;background:#f7f8fa;border-left:3px solid #d8dce3;border-radius:0 8px 8px 0;padding:.7rem 1rem}
+.note::before{content:'実務メモ';display:block;font-size:.68rem;font-weight:700;color:#7e57c2;letter-spacing:.08em;margin-bottom:.25rem}
+.footer{text-align:center;padding:2.5rem;color:#bbb;font-size:.8rem}
+
+</style>
+</head>
+<body>
+<a href="index.html" class="back">&larr; Index</a>
+<h1>04. テーマ・テンプレート</h1>
+<p class="hero-en">Theme & Templates</p>
+<p class="subtitle">13 Terms</p>
+<main>
+<section>
+<h2>1. テンプレートファイル<span class="en">Template File</span></h2>
+<p class="desc">ページの種類ごとの設計図となるPHPファイル。single.php（記事詳細）、page.php（固定ページ）、archive.php（一覧）など。</p>
+<div class="note">「この画面はどのテンプレートで描画されているか」の特定が改修の第一歩。Show Current Template等のプラグインで確認できる。</div>
+</section>
+<section>
+<h2>2. テンプレート階層<span class="en">Template Hierarchy</span></h2>
+<p class="desc">どのテンプレートファイルが使われるかをWordPressが決める優先順位のルール。例: カテゴリーページは category-スラッグ.php → category.php → archive.php → index.php の順で探される。</p>
+<div class="note">この階層図を理解すると「特定カテゴリーだけデザインを変える」が標準機能だけで実現できる。</div>
+</section>
+<section>
+<h2>3. functions.php<span class="en">functions.php</span></h2>
+<p class="desc">テーマの機能を定義するファイル。フックの登録、メニューやアイキャッチの有効化、独自関数などを書く。</p>
+<div class="note">テーマの心臓部。構文エラー1つでサイト全体が落ちるので、編集は必ずローカル環境で検証してから。</div>
+</section>
+<section>
+<h2>4. ループ<span class="en">The Loop</span></h2>
+<p class="desc">記事データを順番に取り出して表示するWordPressの基本構文。一覧ページは「ループで記事を回している」。</p>
+<div class="note">「一覧の表示件数・並び順を変えたい」はループへのクエリ変更の話。デザイン変更とデータ取得変更を区別して依頼できると話が早い。</div>
+</section>
+<section>
+<h2>5. テンプレートパーツ<span class="en">Template Part</span></h2>
+<p class="desc">ヘッダー・フッター・記事カードなど、複数テンプレートで使い回す部品ファイル。get_template_part() で呼び出す。</p>
+<div class="note">UIで言う「コンポーネント」に相当。共通部品化されていれば修正は1ファイルで全ページに反映される。</div>
+</section>
+<section>
+<h2>6. テンプレートタグ<span class="en">Template Tag</span></h2>
+<p class="desc">テンプレート内で使うWordPress専用の関数。the_title()（タイトル表示）、the_permalink()（URL出力）など。</p>
+<div class="note">「タイトルの後に日付を出したい」のような要望は、該当テンプレートにテンプレートタグを1行足すだけのことが多い。</div>
+</section>
+<section>
+<h2>7. 条件分岐タグ<span class="en">Conditional Tags</span></h2>
+<p class="desc">「今どのページか」を判定する関数。is_front_page()、is_single()、is_category(&#x27;news&#x27;) など。</p>
+<div class="note">「トップページだけバナーを出す」等の出し分けはこれで実現。ページごとの仕様差はすべて条件分岐タグに落ちる。</div>
+</section>
+<section>
+<h2>8. フロントページ／投稿ページ<span class="en">Front Page / Posts Page</span></h2>
+<p class="desc">「設定 &gt; 表示設定」で決める、サイトの顔（トップ）と記事一覧の割り当て。固定ページをトップに、別の固定ページを「投稿ページ」に指定できる。</p>
+<div class="note">babytoi は固定ページがトップ、/news/ が投稿一覧という典型構成。「ホーム」と「ブログトップ」が別物になる点に注意。</div>
+</section>
+<section>
+<h2>9. ナビゲーションメニュー<span class="en">Navigation Menu</span></h2>
+<p class="desc">グローバルナビやフッターメニューを管理画面（外観 &gt; メニュー）から編集できる仕組み。</p>
+<div class="note">テーマ側で「メニュー位置」が register されている必要がある。クライアント自身で項目を入れ替えられるのが利点。</div>
+</section>
+<section>
+<h2>10. ウィジェット<span class="en">Widget</span></h2>
+<p class="desc">サイドバーやフッターに置ける小さなパーツ（最新記事・カレンダー・バナー等）。管理画面からドラッグで配置。</p>
+<div class="note">テーマが「ウィジェットエリア」を持っていることが前提。ブロックテーマでは役割がブロックに置き換わりつつある。</div>
+</section>
+<section>
+<h2>11. カスタマイザー<span class="en">Customizer</span></h2>
+<p class="desc">「外観 &gt; カスタマイズ」で開く、プレビューを見ながらロゴ・色・追加CSSなどを変更できる画面。</p>
+<div class="note">「追加CSS」はテーマを触らず軽微なスタイル修正ができる避難所。ただし量が増えたらテーマに移すべきサイン。</div>
+</section>
+<section>
+<h2>12. ブロックテーマ／FSE<span class="en">Block Theme / Full Site Editing</span></h2>
+<p class="desc">ヘッダーやフッターまで全てブロックで編集できる新世代のテーマ形式。テンプレートもHTMLファイル＋theme.jsonで構成される。</p>
+<div class="note">従来型（クラシックテーマ）とは作り方が根本的に違う。案件開始時に「どちらの形式で作るか」を必ず決める。</div>
+</section>
+<section>
+<h2>13. style.css<span class="en">style.css</span></h2>
+<p class="desc">テーマのスタイルシート。先頭のコメントブロックがテーマ名・バージョン等の「テーマ情報」として認識される。</p>
+<div class="note">このコメントがないとテーマとして認識されない。子テーマでは Template: 行で親テーマを指定する。</div>
+</section>
+</main>
+<div class="footer">WordPress 実装用語集 — Le-in Inc.</div>
+</body>
+</html>

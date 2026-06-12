@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>09 運用・移行・保守 | WordPress 実装用語集</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN',sans-serif;background:#fff;color:#222}
+a.back{color:#5d4037;text-decoration:none;position:fixed;top:1.5rem;left:1.5rem;z-index:100;font-size:.85rem;background:#fff;padding:.5rem 1rem;border-radius:8px;border:1px solid #ddd;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+h1{text-align:center;padding:3rem 1rem .4rem;font-size:2rem;background:linear-gradient(135deg,#5d4037,#8d6e63);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-en{text-align:center;color:#999;font-size:.72rem;letter-spacing:.22em;margin-bottom:.6rem;font-weight:500;text-transform:uppercase}
+.subtitle{text-align:center;color:#888;margin-bottom:2.5rem;font-size:.9rem}
+main{max-width:860px;margin:0 auto;padding:0 1.5rem 4rem}
+section{margin-bottom:2.2rem;background:#fff;border:1px solid #e8e8e8;border-radius:14px;padding:1.6rem 1.8rem;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+section h2{font-size:1.15rem;color:#222;margin-bottom:.6rem;padding-left:.6rem;border-left:3px solid #5d4037}
+section h2 .en{display:block;font-size:.65rem;color:#aaa;font-weight:500;letter-spacing:.12em;margin-top:.25rem;text-transform:uppercase}
+section p.desc{font-size:.92rem;color:#444;line-height:1.8;margin-bottom:.7rem}
+.note{font-size:.82rem;color:#666;line-height:1.7;background:#f7f8fa;border-left:3px solid #d8dce3;border-radius:0 8px 8px 0;padding:.7rem 1rem}
+.note::before{content:'実務メモ';display:block;font-size:.68rem;font-weight:700;color:#5d4037;letter-spacing:.08em;margin-bottom:.25rem}
+.footer{text-align:center;padding:2.5rem;color:#bbb;font-size:.8rem}
+
+</style>
+</head>
+<body>
+<a href="index.html" class="back">&larr; Index</a>
+<h1>09. 運用・移行・保守</h1>
+<p class="hero-en">Operations & Migration</p>
+<p class="subtitle">13 Terms</p>
+<main>
+<section>
+<h2>1. 本番環境<span class="en">Production</span></h2>
+<p class="desc">実際に公開されているサーバー・サイト。「本番」と呼ぶ。</p>
+<div class="note">本番での直接作業は事故の元。検証→本番反映の流れを守るのがプロの運用。</div>
+</section>
+<section>
+<h2>2. ステージング環境<span class="en">Staging</span></h2>
+<p class="desc">本番のコピーで動作確認するための環境。テーマ改修やプラグイン更新を本番反映前に試す。</p>
+<div class="note">Mac mini の Local 環境はこの役割。「ステージングで確認済み」が本番作業のGOサインになる。</div>
+</section>
+<section>
+<h2>3. ローカル環境<span class="en">Local Environment</span></h2>
+<p class="desc">制作者のPC内に作るWordPress環境。Local（アプリ）やDocker等で構築する。</p>
+<div class="note">インターネット不要で高速に開発できる。本番とPHP/MySQLバージョンを揃えると差異トラブルを防げる。</div>
+</section>
+<section>
+<h2>4. マイグレーション（移行）<span class="en">Migration</span></h2>
+<p class="desc">サイトを別サーバー・別URLへ引っ越すこと。ファイル一式＋DBダンプ＋URL置換の3点セット。</p>
+<div class="note">babytoi のバックアップ構築がまさにこれ。手順: ファイルrsync → DBダンプ&amp;インポート → search-replace。</div>
+</section>
+<section>
+<h2>5. DBダンプ<span class="en">Database Dump</span></h2>
+<p class="desc">データベースの中身を1つのSQLファイルに書き出したもの。mysqldumpコマンドやphpMyAdminで取得。</p>
+<div class="note">バックアップと移行の基本素材。ファイルだけコピーしてもDBが無ければ記事は1つも復元できない。</div>
+</section>
+<section>
+<h2>6. search-replace（URL置換）<span class="en">Search-Replace</span></h2>
+<p class="desc">DB内の旧URLを新URLに一括置換する移行の必須作業。シリアライズ対応のツール（WP-CLI等）で行う。</p>
+<div class="note">wp search-replace &#x27;https://old.com&#x27; &#x27;https://new.com&#x27; --all-tables が定番コマンド。単純なSQL UPDATEは厳禁。</div>
+</section>
+<section>
+<h2>7. リダイレクト<span class="en">Redirect</span></h2>
+<p class="desc">旧URLへのアクセスを新URLへ自動転送すること。恒久移転は301リダイレクトを使う。</p>
+<div class="note">リニューアルでURLが変わる場合は新旧対応表（リダイレクトリスト）を作り、.htaccessかプラグインで設定。SEO評価の引き継ぎに必須。</div>
+</section>
+<section>
+<h2>8. バックアップ<span class="en">Backup</span></h2>
+<p class="desc">ファイル＋DBの控えを定期取得すること。プラグイン（UpdraftPlus等）かサーバー機能で自動化する。</p>
+<div class="note">「更新作業の直前バックアップ」と「定期自動バックアップ」は別物。両方の体制を持つのが保守契約の基本。</div>
+</section>
+<section>
+<h2>9. コアアップデート<span class="en">Core Update</span></h2>
+<p class="desc">WordPress本体の更新。セキュリティ修正を含むマイナー更新は自動適用が既定。</p>
+<div class="note">メジャー更新はテーマ・プラグイン互換性の事前検証が必要。「更新しない」選択は脆弱性を抱え続けること。</div>
+</section>
+<section>
+<h2>10. キャッシュ<span class="en">Cache</span></h2>
+<p class="desc">表示を高速化するために生成済みのページやデータを使い回す仕組み。サーバー・プラグイン・ブラウザ・CDNの多層がある。</p>
+<div class="note">「修正したのに反映されない」の9割はキャッシュ。どの層のキャッシュかを切り分けて消すのがトラブル対応の第一歩。</div>
+</section>
+<section>
+<h2>11. CDN<span class="en">CDN</span></h2>
+<p class="desc">世界中に分散したサーバーからコンテンツを配信する仕組み。Cloudflare等。表示高速化とDDoS対策を兼ねる。</p>
+<div class="note">Cloudflare利用時はDNS・SSL・キャッシュの設定がCloudflare側にもある。「サーバーを直しても変わらない」時はCDN側を疑う。</div>
+</section>
+<section>
+<h2>12. SSL／HTTPS化<span class="en">SSL / HTTPS</span></h2>
+<p class="desc">通信を暗号化すること。証明書を設置しURLを https:// に統一する。</p>
+<div class="note">http→https もURL置換＋リダイレクト案件。混在コンテンツ（httpの画像が残る）で鍵マークが出ない事故が定番。</div>
+</section>
+<section>
+<h2>13. ヘルスチェック／監視<span class="en">Health Check / Monitoring</span></h2>
+<p class="desc">サイトの死活監視・表示速度・エラーの定期確認。Site Health（標準機能）や外形監視サービスを使う。</p>
+<div class="note">保守契約の中身を具体化する項目。「落ちたら気づける体制があるか」は運用品質の分かれ目。</div>
+</section>
+</main>
+<div class="footer">WordPress 実装用語集 — Le-in Inc.</div>
+</body>
+</html>
